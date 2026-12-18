@@ -46,9 +46,10 @@ export async function render(container, { params }) {
 
   let character = await getById(STORES.CHARACTERS, conversation.characterIds?.[0]);
   let allUsers = await getAll(STORES.USERS);
+  const activeUserId = await getSetting('active_user_id', 'user_default');
   let userPersona =
     allUsers.find((u) => u.id === conversation.userPersonaId) ||
-    allUsers.find((u) => u.id === (await getSetting('active_user_id', 'user_default'))) ||
+    allUsers.find((u) => u.id === activeUserId) ||
     allUsers[0] || { id: 'user_default', name: '我', avatarAssetId: '' };
 
   let messages = await getMessagesByConversation(conversation.id);
@@ -371,7 +372,6 @@ export async function render(container, { params }) {
     abortController = new AbortController();
     setGeneratingUI(true);
 
-    // 准备流式实时渲染节点
     const emptyEl = streamEl.querySelector('.empty-state');
     if (emptyEl) emptyEl.remove();
 
@@ -486,7 +486,6 @@ export async function render(container, { params }) {
     }
   }
 
-  /* ================= 一键总结长期记忆 ================= */
   async function handleSummarizeMemory() {
     if (isSummarizing || isGenerating) {
       showToast('当前有进行中的请求，请稍候');
@@ -685,7 +684,6 @@ export async function render(container, { params }) {
     });
   }
 
-  /* ================= 绑定事件 ================= */
   container.querySelector('#cf-back-btn')?.addEventListener('click', () => navigate('#chats'));
   container.querySelector('#cf-summarize-btn')?.addEventListener('click', handleSummarizeMemory);
   container.querySelector('#cf-to-online')?.addEventListener('click', switchToOnline);
