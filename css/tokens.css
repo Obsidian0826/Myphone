@@ -1,0 +1,94 @@
+:root {
+  /* 桌面画框与安全区 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --status-bar-height: 36px;
+  --nav-bar-height: 50px;
+  --home-bar-height: 22px;
+
+  /* 字体栈（零外部 CDN） */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 线上/线下独立阅读字号与行距（支持在美化页微调） */
+  --online-font-size: 15px;
+  --online-line-height: 1.5;
+  --offline-font-size: 16px;
+  --offline-line-height: 1.85;
+  --offline-font-family: var(--font-sans);
+
+  /* 全局圆角（支持在美化页微调） */
+  --radius-base: 14px;
+  --radius-sm: calc(var(--radius-base) * 0.55);
+  --radius-md: var(--radius-base);
+  --radius-lg: calc(var(--radius-base) * 1.35);
+  --radius-xl: calc(var(--radius-base) * 1.8);
+  --radius-bubble: 18px;
+  --radius-pill: 9999px;
+
+  /* 默认极简白灰配色（minimal-light 基础值） */
+  --bg-outer: #e5e7eb;
+  --bg-app: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f0f0f3;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-overlay: rgba(15, 23, 42, 0.42);
+  --blur-glass: 18px;
+
+  /* 边框与分割线 */
+  --border-color: rgba(15, 23, 42, 0.09);
+  --border-subtle: rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  /* 文本色彩 */
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #8a8a93;
+  --text-inverse: #ffffff;
+
+  /* 主强调色与语义色 */
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-soft: rgba(24, 24, 27, 0.08);
+  --accent-text: #ffffff;
+
+  --success: #16a34a;
+  --success-soft: rgba(22, 163, 74, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+
+  /* 聊天专属色彩 */
+  --chat-bg: #f3f3f6;
+  --bubble-user-bg: #18181b;
+  --bubble-user-text: #ffffff;
+  --bubble-ai-bg: #ffffff;
+  --bubble-ai-text: #18181b;
+  --bubble-ai-border: rgba(15, 23, 42, 0.08);
+
+  /* 特殊消息卡片 */
+  --transfer-bg: linear-gradient(135deg, #f59e0b 0%, #ea7e17 100%);
+  --transfer-footer: #ffffff;
+  --transfer-text: #ffffff;
+  --voice-bar: currentColor;
+
+  /* 桌面壁纸与文字（默认无图时使用柔和渐变） */
+  --home-wallpaper-gradient: linear-gradient(160deg, #eef0f4 0%, #dfe4ec 52%, #e9edf3 100%);
+  --home-text: #18181b;
+  --home-text-shadow: 0 1px 6px rgba(255, 255, 255, 0.55);
+  --home-dock-bg: rgba(255, 255, 255, 0.65);
+
+  /* 阴影 */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.18);
+
+  /* 动效曲线 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-mid: 240ms var(--ease-out);
+}
