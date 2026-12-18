@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="minimal-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f7" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MiniPhone" />
+  <title>MiniPhone · AIRP</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Crect x='17' y='10' width='30' height='44' rx='6' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <style id="user-custom-css"></style>
+</head>
+<body>
+  <div id="device-shell" class="device-shell">
+    <div id="phone-screen" class="phone-screen">
+      <!-- 顶部状态栏 -->
+      <header id="status-bar" class="status-bar" aria-label="状态栏">
+        <div class="status-left">
+          <span id="status-time" class="status-time">09:41</span>
+        </div>
+        <div class="status-center" aria-hidden="true">
+          <div class="dynamic-island"></div>
+        </div>
+        <div class="status-right" aria-hidden="true">
+          <svg class="status-svg" viewBox="0 0 18 12" width="16" height="11" fill="currentColor">
+            <rect x="0" y="8" width="3" height="4" rx="1"></rect>
+            <rect x="4.5" y="5.5" width="3" height="6.5" rx="1"></rect>
+            <rect x="9" y="3" width="3" height="9" rx="1"></rect>
+            <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"></rect>
+          </svg>
+          <svg class="status-svg" viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M1.5 4.2C5.2 0.8 10.8 0.8 14.5 4.2"></path>
+            <path d="M4.2 7C6.4 5 9.6 5 11.8 7"></path>
+            <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span class="status-battery">
+            <span class="battery-body"><span class="battery-level"></span></span>
+            <span class="battery-cap"></span>
+          </span>
+        </div>
+      </header>
+
+      <!-- 页面挂载点 -->
+      <main id="app-viewport" class="app-viewport" role="main"></main>
+
+      <!-- 底部指示条（点击返回桌面） -->
+      <footer id="home-indicator-bar" class="home-indicator-bar">
+        <button id="home-indicator-btn" class="home-indicator" type="button" title="返回桌面" aria-label="返回桌面"></button>
+      </footer>
+
+      <!-- 手机内部弹窗与提示容器 -->
+      <div id="modal-root" class="modal-root"></div>
+      <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
