@@ -1,0 +1,215 @@
+/* =========================================================
+   内置 5 套初始主题
+   1. minimal-light  极简白灰日间风（默认）
+   2. native-ios     拟真原生风
+   3. midnight-dark  午夜护眼深色
+   4. warm-journal   暖调纸感 / 手账
+   5. cool-glass     冷调玻璃 / 杂志风
+   ========================================================= */
+
+/* 1. 极简白灰日间风（默认） */
+:root[data-theme="minimal-light"] {
+  --bg-outer: #e4e4e7;
+  --bg-app: #f6f6f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #efeff2;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+
+  --border-color: rgba(24, 24, 27, 0.08);
+  --border-subtle: rgba(24, 24, 27, 0.045);
+  --border-strong: rgba(24, 24, 27, 0.15);
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #8b8b94;
+  --text-inverse: #ffffff;
+
+  --accent: #18181b;
+  --accent-hover: #2f2f35;
+  --accent-soft: rgba(24, 24, 27, 0.07);
+  --accent-text: #ffffff;
+
+  --chat-bg: #f4f4f6;
+  --bubble-user-bg: #18181b;
+  --bubble-user-text: #ffffff;
+  --bubble-ai-bg: #ffffff;
+  --bubble-ai-text: #18181b;
+  --bubble-ai-border: rgba(24, 24, 27, 0.08);
+
+  --home-wallpaper-gradient: linear-gradient(155deg, #f3f4f6 0%, #e5e7eb 50%, #f4f4f5 100%);
+  --home-text: #18181b;
+  --home-text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65);
+  --home-dock-bg: rgba(255, 255, 255, 0.72);
+}
+
+/* 2. 拟真原生风（iOS 磨砂 + 经典短信/微信气泡配色） */
+:root[data-theme="native-ios"] {
+  --bg-outer: #d7dbe2;
+  --bg-app: #f2f2f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #e5e5ea;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(249, 249, 251, 0.78);
+  --blur-glass: 22px;
+
+  --border-color: rgba(60, 60, 67, 0.12);
+  --border-subtle: rgba(60, 60, 67, 0.06);
+  --border-strong: rgba(60, 60, 67, 0.22);
+
+  --text-primary: #000000;
+  --text-secondary: #3c3c43;
+  --text-muted: #8e8e93;
+  --text-inverse: #ffffff;
+
+  --accent: #007aff;
+  --accent-hover: #0066d6;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --accent-text: #ffffff;
+
+  --chat-bg: #ededed;
+  --bubble-user-bg: #95ec69;
+  --bubble-user-text: #111827;
+  --bubble-ai-bg: #ffffff;
+  --bubble-ai-text: #111827;
+  --bubble-ai-border: rgba(0, 0, 0, 0.04);
+  --radius-bubble: 12px;
+
+  --home-wallpaper-gradient: linear-gradient(160deg, #5b8def 0%, #86a8e7 46%, #d4e4f7 100%);
+  --home-text: #ffffff;
+  --home-text-shadow: 0 1px 10px rgba(15, 23, 42, 0.28);
+  --home-dock-bg: rgba(255, 255, 255, 0.34);
+}
+
+/* 3. 午夜护眼深色 */
+:root[data-theme="midnight-dark"] {
+  --bg-outer: #07080a;
+  --bg-app: #101216;
+  --bg-surface: #181b21;
+  --bg-surface-2: #222630;
+  --bg-elevated: #1e222b;
+  --bg-glass: rgba(24, 27, 33, 0.80);
+  --bg-overlay: rgba(0, 0, 0, 0.62);
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.045);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #e6e8ee;
+  --text-secondary: #a2a8b6;
+  --text-muted: #6e7585;
+  --text-inverse: #0f1115;
+
+  --accent: #7f9cf5;
+  --accent-hover: #96aef8;
+  --accent-soft: rgba(127, 156, 245, 0.16);
+  --accent-text: #0e1320;
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+
+  --chat-bg: #0d0f13;
+  --bubble-user-bg: #2e3b59;
+  --bubble-user-text: #eef2ff;
+  --bubble-ai-bg: #1b1f27;
+  --bubble-ai-text: #e6e8ee;
+  --bubble-ai-border: rgba(255, 255, 255, 0.07);
+
+  --transfer-bg: linear-gradient(135deg, #c97a16 0%, #a55d0f 100%);
+  --transfer-footer: #232730;
+  --transfer-text: #fff7ed;
+
+  --home-wallpaper-gradient: linear-gradient(160deg, #111624 0%, #171b29 52%, #0e1017 100%);
+  --home-text: #eef1f7;
+  --home-text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  --home-dock-bg: rgba(30, 34, 43, 0.64);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* 4. 暖调纸感 / 手账风 */
+:root[data-theme="warm-journal"] {
+  --bg-outer: #e8dfd3;
+  --bg-app: #f8f4ec;
+  --bg-surface: #fffdf8;
+  --bg-surface-2: #efe7da;
+  --bg-elevated: #fffdf9;
+  --bg-glass: rgba(255, 252, 245, 0.84);
+
+  --border-color: rgba(94, 73, 52, 0.12);
+  --border-subtle: rgba(94, 73, 52, 0.06);
+  --border-strong: rgba(94, 73, 52, 0.20);
+
+  --text-primary: #3b2f26;
+  --text-secondary: #6e5c4d;
+  --text-muted: #9a8878;
+  --text-inverse: #fffdf8;
+
+  --accent: #688472;
+  --accent-hover: #587261;
+  --accent-soft: rgba(104, 132, 114, 0.14);
+  --accent-text: #fffdf8;
+
+  --radius-base: 18px;
+  --radius-bubble: 20px;
+  --offline-font-family: var(--font-serif);
+
+  --chat-bg: #f5efe4;
+  --bubble-user-bg: #748e7d;
+  --bubble-user-text: #fffdf8;
+  --bubble-ai-bg: #fffdf8;
+  --bubble-ai-text: #3b2f26;
+  --bubble-ai-border: rgba(112, 87, 63, 0.12);
+
+  --home-wallpaper-gradient: linear-gradient(155deg, #f3e9d8 0%, #e7dcc8 50%, #dce2d6 100%);
+  --home-text: #3b2f26;
+  --home-text-shadow: 0 1px 8px rgba(255, 253, 248, 0.7);
+  --home-dock-bg: rgba(255, 251, 243, 0.70);
+}
+
+/* 5. 冷调玻璃 / 杂志风 */
+:root[data-theme="cool-glass"] {
+  --bg-outer: #cfd9e4;
+  --bg-app: #eaf0f6;
+  --bg-surface: rgba(255, 255, 255, 0.74);
+  --bg-surface-2: rgba(226, 235, 244, 0.76);
+  --bg-elevated: rgba(255, 255, 255, 0.90);
+  --bg-glass: rgba(244, 248, 252, 0.66);
+  --blur-glass: 24px;
+
+  --border-color: rgba(51, 80, 110, 0.13);
+  --border-subtle: rgba(51, 80, 110, 0.07);
+  --border-strong: rgba(51, 80, 110, 0.22);
+
+  --text-primary: #172636;
+  --text-secondary: #485e74;
+  --text-muted: #7b90a6;
+  --text-inverse: #ffffff;
+
+  --accent: #36648b;
+  --accent-hover: #2b5274;
+  --accent-soft: rgba(54, 100, 139, 0.13);
+  --accent-text: #ffffff;
+
+  --radius-base: 16px;
+  --radius-bubble: 18px;
+
+  --chat-bg: linear-gradient(170deg, #e5edf5 0%, #dde7f1 100%);
+  --bubble-user-bg: #36648b;
+  --bubble-user-text: #f7fafd;
+  --bubble-ai-bg: rgba(255, 255, 255, 0.80);
+  --bubble-ai-text: #172636;
+  --bubble-ai-border: rgba(255, 255, 255, 0.85);
+
+  --home-wallpaper-gradient: linear-gradient(150deg, #cfdceb 0%, #b5c9de 48%, #dde7f0 100%);
+  --home-text: #162535;
+  --home-text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65);
+  --home-dock-bg: rgba(255, 255, 255, 0.46);
+}
