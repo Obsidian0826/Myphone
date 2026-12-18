@@ -49,9 +49,10 @@ export async function render(container, { params }) {
 
   let character = await getById(STORES.CHARACTERS, conversation.characterIds?.[0]);
   let allUsers = await getAll(STORES.USERS);
+  const activeUserId = await getSetting('active_user_id', 'user_default');
   let userPersona =
     allUsers.find((u) => u.id === conversation.userPersonaId) ||
-    allUsers.find((u) => u.id === (await getSetting('active_user_id', 'user_default'))) ||
+    allUsers.find((u) => u.id === activeUserId) ||
     allUsers[0] || { id: 'user_default', name: '我', avatarAssetId: '' };
 
   let messages = await getMessagesByConversation(conversation.id);
@@ -449,7 +450,6 @@ export async function render(container, { params }) {
     conversation.updatedAt = now;
     await put(STORES.CONVERSATIONS, conversation);
 
-    // 移除空状态
     const emptyEl = messagesEl.querySelector('.empty-state');
     if (emptyEl) emptyEl.remove();
 
@@ -488,7 +488,6 @@ export async function render(container, { params }) {
       return;
     }
 
-    // 普通触发回复时，若输入框还有未发出的草稿，自动先发出再等回复
     if (!targetMessage) {
       await sendPendingInputIfAny();
     }
@@ -498,7 +497,6 @@ export async function render(container, { params }) {
       getSetting('chat_options', DEFAULT_CHAT_OPTIONS)
     ]);
 
-    // 若是重摇某条 AI 消息，只取该条之前的历史上下文
     let historySlice = messages;
     if (targetMessage) {
       const idx = messages.findIndex((m) => m.id === targetMessage.id);
@@ -574,7 +572,6 @@ export async function render(container, { params }) {
         conversation.updatedAt = now;
         await put(STORES.CONVERSATIONS, conversation);
 
-        // 按拟真节奏依次弹出多条气泡（400ms~780ms 间隔）
         const emptyEl = messagesEl.querySelector('.empty-state');
         if (emptyEl) emptyEl.remove();
 
@@ -695,7 +692,6 @@ export async function render(container, { params }) {
     });
   }
 
-  /* ================= 扩展抽屉（表情包 / 更多工具） ================= */
   function closeDrawer() {
     openDrawer = null;
     drawerEl.classList.add('hidden');
@@ -883,4 +879,115 @@ export async function render(container, { params }) {
     navigate(`#chat-offline/${target.id}`);
   }
 
-  function o
+  function openChatMenuSheet() {
+    const wrap = document.createElement('div');
+    wrap.className = 'flex-col gap-md';
+    wrap.innerHTML = `
+      <div class="form-group">
+        <label class="form-label" for="cm-user-sel">当前会话使用的 User 身份</label>
+        <select id="cm-user-sel" class="select">
+          ${allUsers
+            .map(
+              (u) =>
+                `<option value="${u.id}" ${u.id === userPersona.id ? 'selected' : ''}>${escapeHtml(u.name)}</option>`
+            )
+            .join('')}
+        </select>
+      </div>
+      <div class="flex-col gap-sm">
+        <button type="button" class="btn btn-secondary btn-block" id="cm-go-offline">
+          ${icon('bookOpen', 15)} 切换到线下长文模式
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="cm-go-chars">
+          ${icon('users', 15)} 查看/编辑角色与记忆
+        </button>
+        <button type="button" class="btn btn-danger btn-block" id="cm-clear-msgs">
+          ${icon('trash', 15)} 清空当前聊天记录
+        </button>
+      </div>
+    `;
+
+    const sheet = openSheet({ title: '线上聊天选项', content: wrap });
+
+    wrap.querySelector('#cm-user-sel')?.addEventListener('change', async (e) => {
+      conversation.userPersonaId = e.target.value;
+      await put(STORES.CONVERSATIONS, conversation);
+      userPersona = allUsers.find((u) => u.id === e.target.value) || userPersona;
+      userAvatarUrl = userPersona?.avatarAssetId ? await getAssetUrl(userPersona.avatarAssetId) : '';
+      renderAllMessages(true);
+      showToast(`已切换本会话身份为「${userPersona.name}」`, 'success');
+    });
+
+    wrap.querySelector('#cm-go-offline')?.addEventListener('click', () => {
+      sheet.close();
+      switchToOffline();
+    });
+
+    wrap.querySelector('#cm-go-chars')?.addEventListener('click', () => {
+      sheet.close();
+      navigate('#characters');
+    });
+
+    wrap.querySelector('#cm-clear-msgs')?.addEventListener('click', async () => {
+      const ok = await confirmDialog({
+        title: '清空聊天记录',
+        message: '确定清空当前线上会话的全部消息吗？角色档案与长期记忆会保留。',
+        confirmText: '确认清空',
+        danger: true
+      });
+      if (!ok) return;
+      await deleteMessagesByConversation(conversation.id);
+      messages = [];
+      sheet.close();
+      renderAllMessages(false);
+      showToast('聊天记录已清空');
+    });
+  }
+
+  container.querySelector('#co-back-btn')?.addEventListener('click', () => navigate('#chats'));
+  container.querySelector('#co-to-offline')?.addEventListener('click', switchToOffline);
+  container.querySelector('#co-menu-btn')?.addEventListener('click', openChatMenuSheet);
+
+  container.querySelector('#co-plus-btn')?.addEventListener('click', () => toggleDrawer('plus'));
+  container.querySelector('#co-sticker-btn')?.addEventListener('click', () => toggleDrawer('stickers'));
+
+  inputEl.addEventListener('input', autoResizeInput);
+  inputEl.addEventListener('focus', () => closeDrawer());
+  inputEl.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      sendPendingInputIfAny();
+    }
+  });
+
+  container.querySelector('#co-send-btn')?.addEventListener('click', async () => {
+    const sent = await sendPendingInputIfAny();
+    if (!sent) showToast('先输入点什么再发送吧');
+  });
+
+  replyBtn.addEventListener('click', () => requestAiReply());
+
+  imgFileInput.addEventListener('change', async () => {
+    const file = imgFileInput.files?.[0];
+    if (!file) return;
+    try {
+      const asset = await saveImageAsset(file, 'chat_image', 'chat_photo');
+      const caption = window.prompt('给这张图片加一句简短描述（可选，便于 AI 理解图片内容）：', '') || '';
+      await appendUserMessage({
+        rawText: `[IMAGE:${asset.id}:${caption.trim()}]`,
+        blocks: [{ type: 'image', assetId: asset.id, caption: caption.trim() }]
+      });
+    } catch (err) {
+      showToast(err?.message || '发送图片失败', 'error');
+    } finally {
+      imgFileInput.value = '';
+    }
+  });
+
+  renderAllMessages(false);
+
+  return () => {
+    destroyed = true;
+    abortController?.abort();
+  };
+}
